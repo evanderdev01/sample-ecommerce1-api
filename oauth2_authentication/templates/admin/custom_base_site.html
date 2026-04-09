@@ -1,0 +1,89 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{{ _('Sample Ecommerce login site') }}{% endblock %}
+
+{% block extrastyle %}
+<link rel="icon" href="/static/images/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="/static/images/favicon.ico" type="image/x-icon">
+<style>
+    .header {
+        background-color: #ffffff; /* White background for the header */
+        position: fixed; /* Fix the header to the top */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 40px;
+        padding: 10px 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Optional shadow */
+        z-index: 1000; /* Make sure it stays above other content */
+        display: flex;
+        align-items: left;
+        justify-content: start;
+        text-align:left;
+    }
+
+    #header {
+        background-color: #ffffff; /* White background for the header */
+        position: fixed; /* Fix the header to the top */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 40px;
+        padding: 10px 20px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Optional shadow */
+        z-index: 1000; /* Make sure it stays above other content */
+        display: flex;
+        align-items: left;
+        justify-content: start;
+        text-align:left;
+    }
+
+    /* Style the logo link */
+    .logo img {
+        position: fixed; /* Fix the header to the top */
+        top: 20px;
+        left: 40px;
+        display: flex;
+        align-items: left;
+        width: auto;
+        background-color: #ffffff; /* White background for the header */
+    }
+
+    .logo span {
+        position: fixed; /* Fix the header to the top */
+        top: 23px;
+        left: 120px;
+        display: flex;
+        align-items: left;
+        font-family: 'Pretendard', sans-serif;
+        font-size: 20px;
+        font-weight: 300;
+        color: #1D2939;
+        width: auto;
+        background-color: #ffffff; /* White background for the header */
+    }
+
+    /* Adjust the login form to account for the fixed header */
+    .login-form-container {
+        margin-top: 60px; /* Space for fixed header */
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        width: 100%;
+        max-width: 400px; /* Adjust as needed */
+        margin: 100px auto; /* Center form */
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+    <div class="header">
+        <a href="/" class="logo">
+            <img src="{% static 'images/logo.svg' %}" alt="Sample Ecommerce."><span>Developers</span>
+        </a>
+    </div>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

@@ -1,0 +1,248 @@
+{% extends "admin/custom_base_site.html" %}
+{% load i18n static %}
+
+{% block title %} {{ _('Sample Ecommerce register site') }} {% endblock %}
+
+{% block extrastyle %}{{ block.super }}
+<link rel="stylesheet" type="text/css" href="{% static "admin/css/login.css" %}">
+{{ form.media }}
+{% endblock %}
+
+{% block bodyclass %}{{ block.super }} login{% endblock %}
+
+{% block usertools %}{% endblock %}
+
+{% block nav-global %}{% endblock %}
+
+{% block nav-sidebar %}{% endblock %}
+
+{% block content_title %}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+
+{% block content %}
+{% if form.errors and not form.non_field_errors %}
+<p class="errornote">
+    {% if form.errors.items|length == 1 %}
+    {% translate "Please correct the error below." %}
+    {% else %}
+    {% translate "Please correct the errors below." %}
+    {% endif %}
+</p>
+{% endif %}
+
+{% if form.non_field_errors %}
+{% for error in form.non_field_errors %}
+<p class="errornote">
+    {{ error }}
+</p>
+{% endfor %}
+{% endif %}
+<style>
+    /* Typography for Input */
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"] {
+        font-family: 'Pretendard', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 35.8px;
+        text-align: justify;
+        color: #000000; /* Black text color */
+
+        border-radius: 5px;
+        padding: 1px;
+        width: 100%;
+        height: 35px;
+    }
+
+    /* Span styling */
+    span {
+        font-family: 'Pretendard', sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        line-height: 19.09px;
+        text-align: justify;
+        color: #FFFFFF; /* White text color for span */
+    }
+
+    /* Button styling */
+    .btn-primary {
+        background-color: #1D2939; /* Dark background */
+        border-color: #1D2939;
+        color: #FFFFFF;
+    }
+
+    .submit-row input:hover {
+        background-color: #1D2939;
+        border: 2px solid #ddd;
+    }
+    .submit-row input[type="submit"] {
+        font-family: 'Pretendard', sans-serif;
+        line-height: 19.09px;
+        font-size: 16px;
+        font-weight:bold;
+        background-color:#1D2939;
+        width:100%;
+        border-radius:5px;
+        height:100px";
+        cursor: pointer;
+    }
+    .text-with-hr {
+        font-family: 'Pretendard', sans-serif;
+        display: flex;
+        height: 60px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .text-with-hr::before,
+    .text-with-hr::after {
+        content: '';
+        flex: 1;
+        border-bottom: 1px solid #ddd; /* Style of the line */
+        margin: 0 5px; /* Space between line and text */
+    }
+
+    .register-submit-row input {
+        color:#1D2939;
+        background-color:#FFFFFF;
+        width:100%;
+        border: 0.5px solid #1D2939;
+        border-radius:5px;
+        height:100px";
+    }
+    .register-submit-row input:hover {
+        background-color: #FFFFFF;
+        border: 2px solid #bbb;
+    }
+
+    .admin-login-url input {
+        color: #1D2939;
+        height:52px;
+        line-height: 19.09px;
+        font-size: 16px;
+        font-family: 'Pretendard', sans-serif;
+        font-weight:bold;
+    }
+
+    .forgot-password-submit-row a {
+        font-family: 'Pretendard', sans-serif;
+    }
+
+    /* Adjust the login form to account for the fixed header */
+    .login-form-container {
+        margin-top: 60px; /* Space for fixed header */
+        padding: 20px;
+        background: #ffffff;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        width: 100%;
+        max-width: 300px; /* Adjusted width for smaller login form */
+        margin: 100px auto; /* Center form */
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px; /* Space between different form rows */
+    }
+    .input-pair {
+        display: flex;
+        width: 100%; /* Full width of the parent container */
+        gap: 1px; /* Space between input and button */
+    }
+    .input-pair input[type="text"] {
+        flex: 7; /* 70% of the width */
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        height:48px;
+        box-sizing: border-box; /* Include padding and border in element's total width and height */
+    }
+    .input-pair input[type="submit"] {
+        flex: 3; /* 30% of the width */
+        height:48px;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        background-color:#1D2939;
+        color: #fff;
+        cursor: pointer;
+        margin: 0;
+
+        box-sizing: border-box; /* Include padding and border in element's total width and height */
+    }
+    .input-pair input[type="submit"]:hover {
+        background-color: #1D2939;
+        border: 2px solid #ddd;
+    }
+
+</style>
+
+<div id="site-name" style="text-align:center;font-weight:bold;margin:50px">
+    <a href="{% url 'admin-register' %}" style="color:black;">{{ _('회원가입') }}</a>
+</div>
+<div id="content-main">
+    <form action="{{ app_path }}" method="post" id="login-form">{% csrf_token %}
+
+        <div class="mb-3">
+            <input type="text" style="height:44px;" name="mallid" class="form-control"
+                   placeholder=" 아이디" required>
+            {% if form.mallid.errors %}
+            <div class="text-danger">{{ form.mallid.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <input type="password" style="height:44px;" name="password" class="form-control"
+                   placeholder=" 비밀번호" required>
+            {% if form.password.errors %}
+            <div class="text-danger">{{ form.password.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="mb-3">
+            <input type="password" style="height:44px;" name="confirm_password" class="form-control"
+                   placeholder=" 비밀번호 재확인" required>
+            {% if form.confirm_password.errors %}
+            <div class="text-danger">{{ form.confirm_password.errors }}</div>
+            {% endif %}
+        </div>
+
+        <div class="input-pair">
+            <input type="text" name="email" class="form-control" required placeholder="이메일">
+            <input type="submit" disabled value="인증번호 발급">
+        </div>
+
+        <div class="input-pair">
+            <input type="text"  disabled placeholder="인증번호 입력">
+            <input type="submit" disabled value="확인하기">
+        </div>
+
+        <div class="checkbox-wrapper">
+            <input type="checkbox" id="{{ field.id_for_label }}_{{ forloop.counter }}" required name="agree" value="agree">
+            <label for="{{ field.id_for_label }}_{{ forloop.counter }}">
+                <a href="#" style="color:#1D2939;text-decoration:none;box-shadow: inset 0 -1px 0 0;">이용약관</a> &
+                <a href="#" style="color:#1D2939;text-decoration:none;box-shadow: inset 0 -1px 0 0;">
+                    개인정보 수집·이용</a>에 동의합니다.</label>
+        </div>
+
+        <div class="form-row">
+            {{ form.captcha.errors }}
+            {{ form.captcha.label_tag }} {{ form.captcha }}
+        </div>
+
+        {% url 'admin_password_reset' as password_reset_url %}
+        {% if password_reset_url %}
+        <div class="password-reset-link">
+            <a href="{{ password_reset_url }}">{% translate 'Forgotten your password or username?' %}</a>
+        </div>
+        {% endif %}
+        <div class="submit-row">
+            <input type="submit" style="height:52px;" value="{% translate '로그인' %}">
+        </div>
+
+        <div class="text-with-hr">이미 가입하셨나요?  <a style="font-family: 'Pretendard', sans-serif;color:#1D2939;font-weight:bold;height:18px;padding-left:4px;" href="{% url 'admin-login' %}"> 로그인</a></div>
+    </form>
+
+</div>
+{% endblock %}

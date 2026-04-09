@@ -1,0 +1,119 @@
+{% extends "oauth2_provider/base.html" %}
+
+{% load i18n %}
+{% block content %}
+    <style>
+        .container input[type="text"], .container textarea, .container select {
+            width: 99%; /* Adjust the value as needed */
+            max-width: 100%; /* Adjust the value as needed */
+        }
+        .alert {
+          position: fixed; /* Fix the position relative to the viewport */
+          bottom: 55%; /* Adjust as needed */
+          left: 50%;
+          transform: translateX(-50%);
+          background-color: #f2f2f2;
+          color: #333;
+          padding: 15px;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+          box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+          z-index: 9999;
+        }
+    </style>
+    <script>
+        var lastCopyClientIdTime = 0;
+        var lastCopyClientSecretTime = 0;
+        function copyClientIdText() {
+          var currentTime = new Date().getTime();
+          // Check if less than 4 seconds (4000 milliseconds) have passed since the last copy
+          if (currentTime - lastCopyClientIdTime < 4000) {
+            return; // Do nothing if less than 4 seconds have passed
+          }
+
+          var input = document.getElementById("clientIdInput");
+          input.select();
+          input.setSelectionRange(0, 99999); // For mobile devices
+          document.execCommand("copy");
+
+          // Show alert
+          var alertMessage = "Copied the Client id";
+          showAlert(alertMessage);
+          lastCopyClientIdTime = currentTime;
+        }
+
+        function copyClientSecretText() {
+          var currentTime = new Date().getTime();
+          // Check if less than 4 seconds (4000 milliseconds) have passed since the last copy
+          if (currentTime - lastCopyClientSecretTime < 4000) {
+            return; // Do nothing if less than 4 seconds have passed
+          }
+
+
+          var input = document.getElementById("clientSecretInput");
+          input.select();
+          input.setSelectionRange(0, 99999); // For mobile devices
+          document.execCommand("copy");
+
+          // Show alert
+          var alertMessage = "Copied the Client secret";
+          showAlert(alertMessage);
+          lastCopyClientSecretTime = currentTime;
+        }
+
+        function showAlert(message) {
+          var alertDiv = document.createElement("div");
+          alertDiv.className = "alert";
+          alertDiv.textContent = message;
+          document.body.appendChild(alertDiv);
+
+          setTimeout(function() {
+            alertDiv.remove();
+          }, 800);
+        }
+    </script>
+    <div class="block-center">
+        <h3 class="block-center-heading">{{ application.name }}</h3>
+
+        <ul class="unstyled">
+            <li>
+                <p><b>{% trans "App URI" %}</b></p>
+                <textarea class="input-block-level" cols="40" rows="3" style="resize:none" readonly>{{ application.app_uri }}</textarea>
+            </li>
+            <li>
+                <p><b>{% trans "Client id" %}</b></p>
+                <input class="input-block-level" id="clientIdInput" type="text" value="{{ application.client_id }}"  style="margin-bottom: 10px;" onclick="copyClientIdText()" readonly>
+            </li>
+
+            <li>
+                <p><b>{% trans "Client secret" %}</b></p>
+                <textarea class="input-block-level" id="clientSecretInput" cols="40" rows="3" style="resize:none" onclick="copyClientSecretText()"  readonly>{{ application.plain_client_secret }}</textarea>
+            </li>
+
+            <li>
+                <p><b>{% trans "Client type" %}</b></p>
+                <p>{{ application.client_type }}</p>
+            </li>
+
+            <li>
+                <p><b>{% trans "Authorization Grant Type" %}</b></p>
+                <p>{{ application.authorization_grant_type }}</p>
+            </li>
+
+            <li>
+                <p><b>{% trans "Redirect URI" %}</b></p>
+                <textarea class="input-block-level" cols="40" rows="3" style="resize:none" readonly>{{ application.redirect_uris }}</textarea>
+            </li>
+	        <li>
+                <p><b>{% trans "Scopes" %}</b></p>
+                <textarea class="input-block-level" cols="40" rows="5" style="resize:none"  readonly>{% if application.scope %} {{ application.scope }}{% endif %}</textarea>
+	        </li>
+        </ul>
+
+        <div class="btn-toolbar">
+            <a class="btn" href="{% url "oauth2_provider:list" %}">{% trans "Go Back" %}</a>
+            <a class="btn btn-primary" href="{% url "oauth2_provider:update" application.id %}">{% trans "Edit" %}</a>
+            <a class="btn btn-danger" href="{% url "oauth2_provider:delete" application.id %}">{% trans "Delete" %}</a>
+        </div>
+    </div>
+{% endblock content %}

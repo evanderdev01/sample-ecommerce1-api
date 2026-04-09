@@ -1,0 +1,47 @@
+{% extends "oauth2_provider/base.html" %}
+
+{% load i18n %}
+{% block content %}
+    <style>
+        /* Style for the unordered list */
+        ul {
+            list-style-type: none; /* Remove default list bullet */
+            padding: 0; /* Remove default padding */
+            margin: 0; /* Remove default margin */
+        }
+        /* Style for the list items */
+        li {
+            padding: 10px 0; /* Adjust the top and bottom padding */
+        }
+        ul {
+            list-style-type: circle;
+        }
+    </style>
+    <div class="block-center">
+        <h3 class="block-center-heading" style="text-align:center;">{% trans "Sample Ecommerce Oauth Applications" %}</h3>
+        {% if applications %}
+            <ul>
+                {% for application in applications %}
+                    <li><a href="{{ application.get_absolute_url }}">{{ application.name }}</a></li>
+                {% endfor %}
+            </ul>
+            <br>
+            <a class="btn btn-success" style="margin: 0;position: relative;top: 50%;left: 50%;-ms-transform: translate(-50%, -50%);transform: translate(-50%, -50%);margin-top: 10px;" href="{% url "oauth2_provider:register" %}">{% trans "New Application" %}</a>
+
+        {% else %}
+
+            <p>{% trans "No applications defined" %}. <a href="{% url 'oauth2_provider:register' %}">{% trans "Click here" %}</a> {% trans "if you want to register a new one" %}</p>
+            <br>
+        {% endif %}
+        <div class="logout-button text-center" style="float: right;">
+            <form action="{% url 'admin:logout' %}" method="post" style="display: inline;">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Logout</button>
+            </form>
+        </div>
+        <br>
+    </div>
+
+
+{% endblock content %}
+
